@@ -1,0 +1,88 @@
+@import url("https://googleapis.com");
+
+:root {
+  --gutter: 10rem;
+  --project-grid-cols: [full-start] var(--gutter) [content-start] minmax(0, calc(100vw - 2 * var(--gutter))) [content-end] var(--gutter) [full-end];
+  --background: #f9e1f1;
+  --forground: #271223;
+}
+body {
+  font-family: "Encode Sans Expanded", sans-serif;
+  font-weight: 300;
+  color: var(--forground);
+  background-color: var(--background);
+  font-style: normal;
+  display: grid;
+
+  grid-template-columns: var(--project-grid-cols);
+  grid-column: full;
+  > * {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: content;
+  }
+}
+a {
+  color: var(--forground);
+}
+.delete {
+  background-color: rgb(246, 101, 101);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+*:not(dialog) {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+body {
+  line-height: 1.5;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
